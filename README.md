@@ -1,140 +1,71 @@
-<div align="center">
-
-<img src="./logo-convert.svg" width="120" style="margin-bottom: 16px" />
-
 # Convert images tool
 
-*A high-performance CLI tool for batch image conversion and optimization with modern format support.*
+A command-line tool for batch image conversion and optimization. It exports WebP and AVIF versions from a source folder, with parallel processing and a cache that skips unchanged files.
 
-</div>
+## What it does
 
----
+- Converts images from the `images/` folder, including subfolders.
+- Exports WebP and AVIF with configurable quality and width.
+- Processes files in parallel with a configurable worker count.
+- Skips unchanged files using a cache.
+- Reports duration, savings, and file count.
+- Supports JPG, JPEG, PNG, TIFF, BMP, WebP, and GIF as inputs.
 
-## Features
+## Requirements
 
-- Convert images from the `images/` folder
-- Optimize and export to modern formats (WebP, AVIF)
-- Parallel processing with configurable concurrency
-- Smart cache to skip unchanged files
-- Detailed statistics (duration, savings, file count)
-- Flexible CLI options for custom conversions
-- Supports: JPG, JPEG, PNG, TIFF, BMP, WebP, GIF
+Node.js 20.9 or later and npm.
 
----
-
-## Installation
-
-Requires Node.js 20.9 or later and npm.
+## Install
 
 ```bash
 npm ci
-```
-
-Verify the CLI is available:
-
-```bash
 npm run ci -- --help
 ```
 
----
-
 ## Usage
 
-### Quick start
-
-Place images in the `images/` folder (subfolders supported), then run:
+Place source images in `images/`, then run the interactive menu:
 
 ```bash
 npm run ci
 ```
 
-This opens the interactive menu. To pass a prefix or options directly, put `--` before the CLI arguments:
+Arguments can be passed after `--`:
 
 ```bash
 npm run ci -- [prefix] [options]
 ```
 
-For example, `npm run ci -- vacation -w 90`. Images are exported to the `optimized/` folder, preserving the original folder structure. Source images and generated output are ignored by Git.
-
----
-
-## CLI Options
-
-### Shortcuts
-
-| Option | Description |
-|--------|-------------|
-| `-w N` | WebP quality (0–100) |
-| `-a N` | AVIF quality (0–100) |
-| `-W N` | Max width in pixels |
-| `-n`   | Disable WebP |
-| `-A`   | Disable AVIF |
-| `-c N` | Parallel workers |
-| `-h`   | Show help |
-
-### Long options
-
-| Option | Default | Description |
-|--------|---------|-------------|
-| `--webp-quality` | 82 | WebP quality (0–100) |
-| `--avif-quality` | 50 | AVIF quality (0–100) |
-| `--width`        | 2000 | Maximum resize width |
-| `--no-webp`      | — | Disable WebP generation |
-| `--no-avif`      | — | Disable AVIF generation |
-| `--concurrency`  | 4 | Number of parallel workers |
-| `--help`         | — | Show help |
-
----
-
-## Examples
+Examples:
 
 ```bash
-# Show interactive menu
-npm run ci
-
-# Show help
-npm run ci -- --help
-
 # Custom WebP quality
 npm run ci -- -w 90
 
-# Disable AVIF, set width to 1500px
+# Disable AVIF and limit width
 npm run ci -- -n -W 1500
 
-# 8 parallel workers
+# Eight workers
 npm run ci -- -c 8
 
-# Combination: prefix + options
-npm run ci -- projet -w 85 -a 60 -W 1920
+# Prefix plus options
+npm run ci -- vacation -w 85 -a 60 -W 1920
 ```
 
----
+Output is written to `optimized/`, preserving the source folder structure. Source and output folders are ignored by Git.
 
-## Interactive Menu
+## Options
 
-Run `npm run ci` without arguments to access the interactive menu:
-
-1. **Convert with default settings** — Uses built-in defaults
-2. **Configure conversion** — Step-by-step prompts for all settings
-3. **Help** — Shows CLI help
-4. **Quit** — Exit the program
-
-Navigate with **↑ ↓** arrow keys, **Enter** to select.
-
----
-
-## Project Structure
-
-```
-convert-img/
-├── convert-images.mjs   # Main conversion script
-├── images/              # Source images (folder included; contents are ignored)
-├── optimized/           # Output folder for optimized images
-└── package.json         # Dependencies and scripts
-```
-
----
+| Short | Long | Default | Purpose |
+|---|---|---|---|
+| `-w N` | `--webp-quality N` | 82 | WebP quality, 0 to 100 |
+| `-a N` | `--avif-quality N` | 50 | AVIF quality, 0 to 100 |
+| `-W N` | `--width N` | 2000 | Maximum width in pixels |
+| `-n` | `--no-webp` | | Disable WebP output |
+| `-A` | `--no-avif` | | Disable AVIF output |
+| `-c N` | `--concurrency N` | 4 | Parallel workers |
+| `-h` | `--help` | | Show help |
 
 ## License
 
-Open source.
+No license file is included in this repository.

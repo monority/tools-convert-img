@@ -68,4 +68,4 @@ Output is written to `optimized/`, preserving the source folder structure. Sourc
 
 ## License
 
-No license file is included in this repository.
+MIT. See LICENSE.
